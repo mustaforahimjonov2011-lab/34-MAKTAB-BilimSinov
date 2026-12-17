@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Portal — Barcha Sinflar Uchun Aqlli Yordamchi</title>
+    <style>
+        :root {
+            --bg-color: #f4f7fe;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #6366f1;
+            --primary-hover: #818cf8;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background 0.3s, color 0.3s;
+            padding-bottom: 40px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--card-bg);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        select, input, button {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .theme-btn {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-color);
+            font-size: 1.2rem;
+            padding: 6px 12px;
+        }
+
+        /* Navigation Tabs */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 25px 5%;
+        }
+
+        .tab-btn {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* Schedule Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--bg-color);
+            color: var(--primary);
+        }
+
+        .delete-btn {
+            background-color: var(--danger);
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Homework List */
+        .hw-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background-color: var(--bg-color);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .hw-item.done span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* Pomodoro Timer */
+        .timer-display {
+            font-size: 4.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--primary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* Formulas */
+        .formula-box {
+            background-color: var(--bg-color);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .formula-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .formula-code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.1rem;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Quiz */
+        .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin-bottom: 10px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border);
+        }
+
+        .quiz-option:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .form-row input, .form-row select {
+            flex: 1;
+            min-width: 150px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🎓 Maktab Portal</div>
+    <div class="header-controls">
+        <select id="gradeSelect" onchange="changeGrade()">
+            <option value="1">1-sinf</option>
+            <option value="2">2-sinf</option>
+            <option value="3">3-sinf</option>
+            <option value="4">4-sinf</option>
+            <option value="5">5-sinf</option>
+            <option value="6">6-sinf</option>
+            <option value="7">7-sinf</option>
+            <option value="8">8-sinf</option>
+            <option value="9" selected>9-sinf</option>
+            <option value="10">10-sinf</option>
+            <option value="11">11-sinf</option>
+        </select>
+        <button class="theme-btn" onclick="toggleTheme()" title="Mavzuni o'zgartirish">🌓</button>
+    </div>
+</header>
+
+<nav>
+    <button class="tab-btn active" onclick="openTab('schedule', this)">📅 Dars Jadvali</button>
+    <button class="tab-btn" onclick="openTab('homework', this)">📝 Uyga Vazifalar</button>
+    <button class="tab-btn" onclick="openTab('formulas', this)">📐 Formulalar & Kalkulyator</button>
+    <button class="tab-btn" onclick="openTab('timer', this)">⏱️ Dars Taymeri</button>
+    <button class="tab-btn" onclick="openTab('quiz', this)">🧠 Bilimni Sinash (Test)</button>
+</nav>
+
+<div class="container">
+
+    <!-- 1. DARS JADVALI -->
+    <div id="schedule" class="section active">
+        <div class="card">
+            <h2>📅 <span id="currentGradeTitle">9-sinf</span> uchun Dars Jadvali</h2>
+            <div class="form-row">
+                <select id="dayInput">
+                    <option value="Dushanba">Dushanba</option>
+                    <option value="Seshanba">Seshanba</option>
+                    <option value="Chorshanba">Chorshanba</option>
+                    <option value="Payshanba">Payshanba</option>
+                    <option value="Juma">Juma</option>
+                    <option value="Shanba">Shanba</option>
+                </select>
+                <input type="text" id="subjectInput" placeholder="Fan nomi (masalan: Algebra)">
+                <input type="time" id="timeInput" value="08:30">
+                <button onclick="addSchedule()">+ Qo'shish</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kun</th>
+                        <th>Vaqt</th>
+                        <th>Fan nomi</th>
+                        <th>Amal</th>
+                    </tr>
+                </thead>
+                <tbody id="scheduleTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 2. UYGA VAZIFALAR -->
+    <div id="homework" class="section">
+        <div class="card">
+            <h2>📝 Uyga Vazifalar Ro'yxati</h2>
+            <div class="form-row">
+                <input type="text" id="hwSubject" placeholder="Fan (masalan: Fizika)">
+                <input type="text" id="hwTask" placeholder="Vazifa (masalan: 15-mashqni yechish)">
+                <button onclick="addHomework()">+ Vazifa qo'shish</button>
+            </div>
+            <div id="homeworkList"></div>
+        </div>
+    </div>
+
+    <!-- 3. FORMULALAR VA KALKULYATOR -->
+    <div id="formulas" class="section">
+        <div class="grid-2">
+            <div class="card">
+                <h2>📐 Asosiy Formulalar</h2>
+                <div class="formula-box">
+                    <div class="formula-title">Kvadrat tenglama (Diskriminant)</div>
+                    <div class="formula-code">D = b² - 4ac</div>
+                </div>
+                <div class="formula-box">
+                    <div class="formula-title">Pifagor teoremasi</div>
+                    <div class="formula-code">a² + b² = c²</div>
+                </div>
+                <div class="formula-box">
+                    <div class="formula-title">Tezlik, masofa va vaqt</div>
+                    <div class="formula-code">S = v · t  |  v = S / t</div>
+                </div>
+                <div class="formula-box">
+                    <div class="formula-title">Zichlik formulasi (Fizika)</div>
+                    <div class="formula-code">ρ = m / V</div>
+                </div>
+                <div class="formula-box">
+                    <div class="formula-title">Doira yuzi</div>
+                    <div class="formula-code">S = π · r² (π ≈ 3.14)</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🧮 Tezkor Kalkulyator</h2>
+                <input type="text" id="calcDisplay" readonly style="width: 100%; font-size: 1.5rem; text-align: right; margin-bottom: 15px; font-weight: bold;">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;">
+                    <button onclick="calcInput('7')">7</button>
+                    <button onclick="calcInput('8')">8</button>
+                    <button onclick="calcInput('9')">9</button>
+                    <button onclick="calcInput('/')" style="background: var(--secondary)">÷</button>
+                    <button onclick="calcInput('4')">4</button>
+                    <button onclick="calcInput('5')">5</button>
+                    <button onclick="calcInput('6')">6</button>
+                    <button onclick="calcInput('*')" style="background: var(--secondary)">×</button>
+                    <button onclick="calcInput('1')">1</button>
+                    <button onclick="calcInput('2')">2</button>
+                    <button onclick="calcInput('3')">3</button>
+                    <button onclick="calcInput('-')" style="background: var(--secondary)">−</button>
+                    <button onclick="clearCalc()" style="background: var(--danger)">C</button>
+                    <button onclick="calcInput('0')">0</button>
+                    <button onclick="calculateResult()" style="background: var(--primary)">=</button>
+                    <button onclick="calcInput('+')" style="background: var(--secondary)">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. POMODORO TAYMER -->
+    <div id="timer" class="section">
+        <div class="card" style="text-align: center;">
+            <h2>⏱️ Dars Tayyorlash Taymeri (Pomodoro)</h2>
+            <p style="color: var(--text-muted);">25 daqiqa chalg'imasdan dars qiling, so'ng 5 daqiqa dam oling!</p>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-controls">
+                <button onclick="startTimer()">▶ Boshlash</button>
+                <button onclick="pauseTimer()" style="background: #f59e0b;">⏸ To'xtatish</button>
+                <button onclick="resetTimer(25)" style="background: var(--danger);">🔄 Qayta (25m)</button>
+                <button onclick="resetTimer(5)" style="background: var(--secondary);">☕ Tanaffus (5m)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. TEST (VIKTORINA) -->
+    <div id="quiz" class="section">
+        <div class="card">
+            <h2>🧠 Tezkor Bilim Testi</h2>
+            <div id="quizContainer">
+                <p id="quizQuestion" style="font-size: 1.2rem; font-weight: 600; margin-bottom: 15px;"></p>
+                <div id="quizOptions"></div>
+                <p id="quizFeedback" style="margin-top: 15px; font-weight: bold;"></p>
+                <button id="nextQuizBtn" onclick="nextQuestion()" style="margin-top: 15px; display: none;">Keyingi savol ➡</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // --- MAVZU (DARK/LIGHT MODE) ---
+    function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+    }
+    if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }
+
+    // --- TABLARNI ALMASHTIRISH ---
+    function openTab(tabId, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // --- SINF TANLASH ---
+    let currentGrade = localStorage.getItem('selectedGrade') || '9';
+    document.getElementById('gradeSelect').value = currentGrade;
+    document.getElementById('currentGradeTitle').innerText = currentGrade + '-sinf';
+
+    function changeGrade() {
+        currentGrade = document.getElementById('gradeSelect').value;
+        localStorage.setItem('selectedGrade', currentGrade);
+        document.getElementById('currentGradeTitle').innerText = currentGrade + '-sinf';
+        renderSchedule();
+    }
+
+    // --- DARS JADVALI ---
+    let schedules = JSON.parse(localStorage.getItem('schedules')) || {
+        "9": [
+            { day: "Dushanba", time: "08:30", subject: "Algebra" },
+            { day: "Dushanba", time: "09:25", subject: "Ona tili" },
+            { day: "Seshanba", time: "08:30", subject: "Fizika" }
+        ]
+    };
+
+    function renderSchedule() {
+        const tbody = document.getElementById('scheduleTableBody');
+        tbody.innerHTML = '';
+        const list = schedules[currentGrade] || [];
+        list.forEach((item, index) => {
+            tbody.innerHTML += `
+                <tr>
+                    <td><b>${item.day}</b></td>
+                    <td>${item.time}</td>
+                    <td>${item.subject}</td>
+                    <td><button class="delete-btn" onclick="deleteSchedule(${index})">O'chirish</button></td>
+                </tr>
+            `;
+        });
+    }
+
+    function addSchedule() {
+        const day = document.getElementById('dayInput').value;
+        const subject = document.getElementById('subjectInput').value.trim();
+        const time = document.getElementById('timeInput').value;
+        if (!subject) return alert("Iltimos, fan nomini kiriting!");
+
+        if (!schedules[currentGrade]) schedules[currentGrade] = [];
+        schedules[currentGrade].push({ day, time, subject });
+        localStorage.setItem('schedules', JSON.stringify(schedules));
+        document.getElementById('subjectInput').value = '';
+        renderSchedule();
+    }
+
+    function deleteSchedule(index) {
+        schedules[currentGrade].splice(index, 1);
+        localStorage.setItem('schedules', JSON.stringify(schedules));
+        renderSchedule();
+    }
+
+    // --- UYGA VAZIFALAR ---
+    let homeworks = JSON.parse(localStorage.getItem('homeworks')) || [
+        { subject: "Matematika", task: "24-betdagi misollarni ishlash", done: false },
+        { subject: "Ingliz tili", task: "15 ta yangi so'z yodlash", done: true }
+    ];
+
+    function renderHomework() {
+        const container = document.getElementById('homeworkList');
+        container.innerHTML = '';
+        homeworks.forEach((hw, idx) => {
+            container.innerHTML += `
+                <div class="hw-item ${hw.done ? 'done' : ''}">
+                    <div onclick="toggleHomework(${idx})" style="cursor:pointer; flex:1;">
+                        <input type="checkbox" ${hw.done ? 'checked' : ''} style="margin-right:10px;">
+                        <span><b>[${hw.subject}]</b> ${hw.task}</span>
+                    </div>
+                    <button class="delete-btn" onclick="deleteHomework(${idx})">✕</button>
+                </div>
+            `;
+        });
+    }
+
+    function addHomework() {
+        const subject = document.getElementById('hwSubject').value.trim();
+        const task = document.getElementById('hwTask').value.trim();
+        if (!subject || !task) return alert("Fan va vazifani to'liq kiriting!");
+
+        homeworks.push({ subject, task, done: false });
+        localStorage.setItem('homeworks', JSON.stringify(homeworks));
+        document.getElementById('hwSubject').value = '';
+        document.getElementById('hwTask').value = '';
+        renderHomework();
+    }
+
+    function toggleHomework(idx) {
+        homeworks[idx].done = !homeworks[idx].done;
+        localStorage.setItem('homeworks', JSON.stringify(homeworks));
+        renderHomework();
+    }
+
+    function deleteHomework(idx) {
+        homeworks.splice(idx, 1);
+        localStorage.setItem('homeworks', JSON.stringify(homeworks));
+        renderHomework();
+    }
+
+    // --- KALKULYATOR ---
+    function calcInput(val) {
+        document.getElementById('calcDisplay').value += val;
+    }
+    function clearCalc() {
+        document.getElementById('calcDisplay').value = '';
+    }
+    function calculateResult() {
+        try {
+            const res = eval(document.getElementById('calcDisplay').value);
+            document.getElementById('calcDisplay').value = res;
+        } catch {
+            alert("Noto'g'ri ifoda kiritildi!");
+        }
+    }
+
+    // --- POMODORO TAYMER ---
+    let timeLeft = 25 * 60;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+        const secs = (timeLeft % 60).toString().padStart(2, '0');
+        document.getElementById('timerDisplay').innerText = `${mins}:${secs}`;
+    }
+
+    function startTimer() {
+        if (timerInterval) return;
+        timerInterval = setInterval(() => {
+            if (timeLeft > 0) {
+                timeLeft--;
+                updateTimerDisplay();
+            } else {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                alert("Vaqt tugadi! Tanaffus qiling yoki yangi darsni boshlang.");
+            }
+        }, 1000);
+    }
+
+    function pauseTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    function resetTimer(minutes) {
+        pauseTimer();
+        timeLeft = minutes * 60;
+        updateTimerDisplay();
+    }
+
+    // --- TEST (VIKTORINA) ---
+    const questions = [
+        { q: "O'zbekiston Respublikasi Konstitutsiyasi qachon qabul qilingan?", options: ["1991-yil 1-sentabr", "1992-yil 8-dekabr", "1994-yil 1-iyul"], answer: 1 },
+        { q: "Suvning kimyoviy formulasi qanday?", options: ["CO₂", "H₂O", "O₂"], answer: 1 },
+        { q: "7 × 8 nechaga teng?", options: ["54", "56", "64"], answer: 1 },
+        { q: "Quyosh sistemasidagi eng katta sayyora qaysi?", options: ["Mars", "Saturn", "Yupiter"], answer: 2 },
+        { q: "Alisher Navoiy nechanchi yilda tavallud topgan?", options: ["1441-yil", "1483-yil", "1336-yil"], answer: 0 }
+    ];
+    let currentQ = 0;
+
+    function loadQuiz() {
+        const q = questions[currentQ];
+        document.getElementById('quizQuestion').innerText = `${currentQ + 1}. ${q.q}`;
+        const optsDiv = document.getElementById('quizOptions');
+        optsDiv.innerHTML = '';
+        document.getElementById('quizFeedback').innerText = '';
+        document.getElementById('nextQuizBtn').style.display = 'none';
+
+        q.options.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-option';
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(i);
+            optsDiv.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selected) {
+        const correct = questions[currentQ].answer;
+        const feedback = document.getElementById('quizFeedback');
+        if (selected === correct) {
+            feedback.style.color = 'var(--secondary)';
+            feedback.innerText = "✅ To'g'ri javob! Barakalla!";
+        } else {
+            feedback.style.color = 'var(--danger)';
+            feedback.innerText = `❌ Xato! To'g'ri javob: ${questions[currentQ].options[correct]}`;
+        }
+        document.getElementById('nextQuizBtn').style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+        currentQ = (currentQ + 1) % questions.length;
+        loadQuiz();
+    }
+
+    // Dastlabki yuklash
+    renderSchedule();
+    renderHomework();
+    loadQuiz();
+</script>
+
+</body>
+</html>
